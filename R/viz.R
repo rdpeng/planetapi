@@ -5,7 +5,7 @@
 #'
 #' Plot a Visual Satellite Image
 #'
-#' @param x a GDAL object
+#' @param x a stars object
 #'
 #' @description Combine values in red (band3), green (band2), and blue (band1) channels to create a "color" image
 #'
@@ -16,7 +16,6 @@ plnt_plot_visual <- function(x) {
         col <- with(x@data, rgb(band1, band2, band3, maxColorValue = 255))
         dxy <- x@grid@cells.dim
         gr <- expand.grid(x = 1:dxy[1], y = dxy[2]:1)
-        gr$col <- col
         gr %>%
                 ggplot(aes(x, y)) +
                 geom_raster(fill = col) +
@@ -39,7 +38,7 @@ normalize_band <- function(x, mult = 1, shift = 0, max_value = 255) {
 #'
 #' Plot Any Satellite Image via RGB
 #'
-#' @param x a GDAL object
+#' @param x a stars object
 #' @param mult scale factor for normalizing color bands
 #' @param shift shift factor for normalizing color bands
 #'
@@ -48,14 +47,15 @@ normalize_band <- function(x, mult = 1, shift = 0, max_value = 255) {
 #' @export
 #'
 plnt_plot_any <- function(x, mult = 1, shift = 0) {
-        x@data$band3 <- normalize_band(x@data$band3, mult, shift)
-        x@data$band2 <- normalize_band(x@data$band2, mult, shift)
-        x@data$band1 <- normalize_band(x@data$band1, mult, shift)
-        col <- with(x@data, rgb(band3, band2, band1, maxColorValue = 255))
-        dxy <- x@grid@cells.dim
+        a <- x[[1]]
+        a[, , 1] <- normalize_band(a[, , 1], mult, shift)
+        a[, , 2] <- normalize_band(a[, , 2], mult, shift)
+        a[, , 3] <- normalize_band(a[, , 3], mult, shift)
+        col <- rgb(a[, , 3], a[, , 2], a[, , 1], maxColorValue = 255)
+        dxy <- dim(x)[1:2]
         gr <- expand.grid(x = 1:dxy[1], y = dxy[2]:1)
         gr$col <- col
-        gr %>%
+        gr |>
                 ggplot(aes(x, y)) +
                 geom_raster(fill = col) +
                 coord_fixed() +

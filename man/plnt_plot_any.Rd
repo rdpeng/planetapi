@@ -7,7 +7,7 @@
 plnt_plot_any(x, mult = 1, shift = 0)
 }
 \arguments{
-\item{x}{a GDAL object}
+\item{x}{a stars object}
 
 \item{mult}{scale factor for normalizing color bands}
 
