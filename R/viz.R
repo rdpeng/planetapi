@@ -48,9 +48,12 @@ normalize_band <- function(x, mult = 1, shift = 0, max_value = 255) {
 #'
 plnt_plot_any <- function(x, mult = 1, shift = 0) {
         a <- x[[1]]
-        a[, , 1] <- normalize_band(a[, , 1], mult, shift)
-        a[, , 2] <- normalize_band(a[, , 2], mult, shift)
-        a[, , 3] <- normalize_band(a[, , 3], mult, shift)
+        idx <- 1:3
+        if(dim(a)[3] == 8L)
+                idx <- idx * 2L
+        a[, , 1] <- normalize_band(a[, , idx[1]], mult, shift)
+        a[, , 2] <- normalize_band(a[, , idx[2]], mult, shift)
+        a[, , 3] <- normalize_band(a[, , idx[3]], mult, shift)
         col <- rgb(a[, , 3], a[, , 2], a[, , 1], maxColorValue = 255)
         dxy <- dim(x)[1:2]
         gr <- expand.grid(x = 1:dxy[1], y = dxy[2]:1)
