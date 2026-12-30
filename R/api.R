@@ -194,18 +194,20 @@ aoi_size <- function(jsonfile) {
 #'
 #' Get a table of the most recent orders made
 #'
+#' @param n number of entries to return
 #' @return a data frame of orders containing the time created, order ID, state, and name
 #' @export
 #' @import tibble
 #' @import dplyr
+#' @importFrom utils head
 #' @importFrom httr GET
 #' @importFrom lubridate ymd_hms
 #' @importFrom jsonlite fromJSON
 #'
-check_orders <- function(n = 20L) {
+check_orders <- function(n = 40L) {
         n <- as.integer(n)
-        if(n > 20)
-                stop("n must be <= 20")
+        if(n > 40L)
+                stop("'n' must be < 40")
         auth <- get_auth()
         r <- GET(orderurl, auth)
         response <- suppressMessages(fromJSON(as.character(r)))
@@ -217,6 +219,11 @@ check_orders <- function(n = 20L) {
         }) %>%
                 mutate(created = ymd_hms(created)) %>%
                 arrange(desc(created))
+        if(n > 20L) {
+                nextlink <- response$`_links`$`_next`
+                r <- GET(nextlink, auth)
+                response <- suppressMessages(fromJSON(as.character(r)))
+        }
         head(out, n)
 }
 

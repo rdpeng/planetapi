@@ -7,7 +7,7 @@
 plnt_plot_visual(x)
 }
 \arguments{
-\item{x}{a GDAL object}
+\item{x}{a stars object}
 }
 \description{
 Combine values in red (band3), green (band2), and blue (band1) channels to create a "color" image

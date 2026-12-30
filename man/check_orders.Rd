@@ -4,7 +4,10 @@
 \alias{check_orders}
 \title{Check All Orders}
 \usage{
-check_orders(n = 20L)
+check_orders(n = 40L)
+}
+\arguments{
+\item{n}{number of entries to return}
 }
 \value{
 a data frame of orders containing the time created, order ID, state, and name

@@ -13,10 +13,12 @@
 #' @export
 #'
 plnt_plot_visual <- function(x) {
-        col <- with(x@data, rgb(band1, band2, band3, maxColorValue = 255))
-        dxy <- x@grid@cells.dim
+        a <- x[[1]]
+        col <- rgb(a[, , 3], a[, , 2], a[, , 1], maxColorValue = 255)
+        dxy <- dim(x)[1:2]
         gr <- expand.grid(x = 1:dxy[1], y = dxy[2]:1)
-        gr %>%
+        gr$col <- col
+        gr |>
                 ggplot(aes(x, y)) +
                 geom_raster(fill = col) +
                 coord_fixed() +
